@@ -1,0 +1,23 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+
+# Regenerable derived audio & temp artifacts
+dataset_wav/
+presentation/**/.qa-images/
+outputs/demo/demo_result.png
+*.log
+~$*
+.DS_Store
+Thumbs.db
+
+# Stray root-level raw exports
+/Acoustic Gesture Capture V1 *.zip

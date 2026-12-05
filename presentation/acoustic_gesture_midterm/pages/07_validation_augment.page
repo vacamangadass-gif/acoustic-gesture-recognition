@@ -1,0 +1,249 @@
+pageType: content
+background:
+  type: solid
+  color: "$white"
+elements:
+  - elementId: hdr-kicker
+    elementType: text
+    bounds: [56, 26, 400, 18]
+    content:
+      style: "$kicker"
+      wrap: false
+      align: [left, middle]
+      text: "06 / 评估协议与物理增强"
+
+  - elementId: hdr-title
+    elementType: text
+    bounds: [56, 46, 848, 34]
+    content:
+      style: "$pageTitle"
+      wrap: false
+      align: [left, middle]
+      text: "防泄漏留一轮次验证与仅训练集物理增强"
+
+  - elementId: hdr-accent
+    elementType: shape
+    bounds: [56, 86, 36, 2]
+    shapeName: rect
+    fill: { type: solid, color: "$accent" }
+
+  - elementId: hdr-rule
+    elementType: shape
+    bounds: [92, 87, 812, 1]
+    shapeName: rect
+    fill: { type: solid, color: "$softRule" }
+
+  # Top clean vector pipeline (hairline outline nodes, zero rounded cards)
+  - elementId: flow-caption
+    elementType: text
+    bounds: [56, 102, 848, 20]
+    content:
+      style: "$subhead"
+      fontSize: 12.5
+      text: "严格录制级零泄漏评估架构（3 折分层 LOOR + GroupKFold 内层调参）"
+
+  - elementId: node-raw
+    elementType: shape
+    bounds: [56, 134, 152, 68]
+    shapeName: rect
+    fill: { type: solid, color: "$surface" }
+    border: { style: solid, width: 1, color: "$ink" }
+  - elementId: node-raw-txt
+    elementType: text
+    bounds: [64, 140, 136, 56]
+    content:
+      align: [center, middle]
+      lineHeight: 1.35
+      text: |
+        <p><strong style="font-size:11px; color:$ink;">原始实采池</strong></p>
+        <p style="font-size:9.5px; color:$muted; margin-top:4px;">按录制轮次 ID 分层划折</p>
+
+  - elementId: arr-split-train
+    elementType: line
+    bounds: [212, 148, 44, 12]
+    viewBox: [44, 12]
+    points: "0,6 42,6"
+    curve: sharp
+    arrow: [null, arrow]
+    border: { style: solid, width: 1.2, color: "$accent" }
+
+  - elementId: arr-split-test
+    elementType: line
+    bounds: [212, 182, 44, 12]
+    viewBox: [44, 12]
+    points: "0,6 42,6"
+    curve: sharp
+    arrow: [null, arrow]
+    border: { style: solid, width: 1.2, color: "$muted" }
+
+  - elementId: node-aug
+    elementType: shape
+    bounds: [262, 130, 210, 44]
+    shapeName: rect
+    fill: { type: solid, color: "$white" }
+    border: { style: solid, width: 1.2, color: "$accent" }
+  - elementId: node-aug-txt
+    elementType: text
+    bounds: [268, 134, 198, 36]
+    content:
+      align: [center, middle]
+      lineHeight: 1.3
+      text: |
+        <p><strong style="font-size:10.5px; color:$accent;">仅训练折 8× 物理增强</strong></p>
+        <p style="font-size:9px; color:$body;">母本组 ID 绑定 · 全量扩展至 126 样本</p>
+
+  - elementId: node-test
+    elementType: shape
+    bounds: [262, 184, 210, 36]
+    shapeName: rect
+    fill: { type: solid, color: "$surface" }
+    border: { style: solid, width: 1, color: "$muted" }
+  - elementId: node-test-txt
+    elementType: text
+    bounds: [268, 188, 198, 28]
+    content:
+      align: [center, middle]
+      lineHeight: 1.25
+      text: |
+        <p><strong style="font-size:10.5px; color:$ink;">纯净真实测试折（零修改）</strong></p>
+
+  - elementId: arr-tr-clf
+    elementType: line
+    bounds: [476, 146, 44, 12]
+    viewBox: [44, 12]
+    points: "0,6 42,6"
+    curve: sharp
+    arrow: [null, arrow]
+    border: { style: solid, width: 1.2, color: "$accent" }
+
+  - elementId: arr-te-eval
+    elementType: line
+    bounds: [476, 196, 224, 12]
+    viewBox: [224, 12]
+    points: "0,6 222,6"
+    curve: sharp
+    arrow: [null, arrow]
+    border: { style: solid, width: 1.2, color: "$muted" }
+
+  - elementId: node-clf
+    elementType: shape
+    bounds: [524, 130, 174, 44]
+    shapeName: rect
+    fill: { type: solid, color: "$white" }
+    border: { style: solid, width: 1, color: "$ink" }
+  - elementId: node-clf-txt
+    elementType: text
+    bounds: [530, 134, 162, 36]
+    content:
+      align: [center, middle]
+      lineHeight: 1.3
+      text: |
+        <p><strong style="font-size:10.5px; color:$ink;">StandardScaler + 分类器</strong></p>
+        <p style="font-size:9px; color:$muted;">线性 SVM / 余弦 k-NN + 门限</p>
+
+  - elementId: arr-clf-eval
+    elementType: line
+    bounds: [702, 146, 36, 12]
+    viewBox: [36, 12]
+    points: "0,6 34,6"
+    curve: sharp
+    arrow: [null, arrow]
+    border: { style: solid, width: 1.2, color: "$accent" }
+
+  - elementId: node-eval
+    elementType: shape
+    bounds: [742, 134, 162, 74]
+    shapeName: rect
+    fill: { type: solid, color: "$accent" }
+  - elementId: node-eval-txt
+    elementType: text
+    bounds: [748, 140, 150, 62]
+    content:
+      align: [center, middle]
+      lineHeight: 1.35
+      text: |
+        <p><strong style="font-size:11px; color:#FFFFFF;">折外测试合并</strong></p>
+        <p style="font-size:9.2px; color:#E5E7EB; margin-top:4px;">准确率 · Macro-F1</p>
+        <p style="font-size:9.2px; color:#E5E7EB;">G0 误触发率 · 延迟</p>
+
+  - elementId: mid-sep
+    elementType: shape
+    bounds: [56, 238, 848, 1]
+    shapeName: rect
+    fill: { type: solid, color: "$rule" }
+
+  # Bottom 2 columns: Left augmentation operators table, Right anti-leakage discipline
+  - elementId: aug-title
+    elementType: text
+    bounds: [56, 254, 480, 22]
+    content:
+      style: "$subhead"
+      text: "保帧物理波形增强算子（严格保护 5–10 kHz Chirp 相干性）"
+
+  - elementId: aug-table
+    elementType: table
+    bounds: [56, 282, 500, 198]
+    columnWidths: [0.30, 0.28, 0.42]
+    rowHeights: [0.16, 0.168, 0.168, 0.168, 0.168, 0.168]
+    style: "$threeLine"
+    rows:
+      - - text: "增强算子"
+        - text: "扰动幅度"
+        - text: "声学物理含义"
+      - - text: "幅度增益缩放"
+          bold: true
+        - text: "0.85× – 1.15×"
+        - text: "模拟不同手掌散射面积与发射音量微调"
+      - - text: "室内加性底噪"
+          bold: true
+        - text: "SNR 26–42 dB"
+        - text: "提升对教室/桌面环境白噪声与混响鲁棒性"
+      - - text: "静音边缘微移"
+          bold: true
+        - text: "±2% – 6% 裁边"
+        - text: "模拟动作起止时刻偏移与帧对齐抖动"
+      - - text: "带内频响倾斜"
+          bold: true
+        - text: "±2.5 dB 线性斜坡"
+        - text: "模拟手腕角度微变导致的频谱包络起伏"
+      - - text: "高通回波残差扰动"
+          bold: true
+        - text: "±10% 残差叠加"
+        - text: "强化非直达径多径细微反射边界"
+
+  - elementId: leak-title
+    elementType: text
+    bounds: [586, 254, 318, 22]
+    content:
+      style: "$subhead"
+      text: "三项防泄漏工程铁律"
+
+  - elementId: leak-body
+    elementType: text
+    bounds: [586, 284, 318, 196]
+    content:
+      style: "$body"
+      fontSize: 11
+      lineHeight: 1.6
+      text: |
+        <ul>
+          <li><strong>严禁测试集增强：</strong>先按录制 ID 划分训练/测试折，增强仅作用于当前训练折，测试集恒为原始实测数据。</li>
+          <li><strong>母本组约束调参：</strong>同一原始样本衍生的全部增强副本绑定同一母本组 ID，内层 GroupKFold 绝不跨折拆分。</li>
+          <li><strong>静止拒识门限隔离：</strong>各折静止拒识阈值仅由训练折 OOF 概率分布标定，杜绝评估指标虚高。</li>
+        </ul>
+
+  - elementId: ftr-left
+    elementType: text
+    bounds: [56, 506, 500, 18]
+    content:
+      style: "$footer"
+      align: [left, middle]
+      text: "基于手机主动声学帧的近场手势识别系统"
+
+  - elementId: ftr-right
+    elementType: text
+    bounds: [780, 506, 124, 18]
+    content:
+      style: "$footer"
+      align: [right, middle]
+      text: "07 / 09"

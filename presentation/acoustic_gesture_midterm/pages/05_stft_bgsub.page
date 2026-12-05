@@ -1,0 +1,121 @@
+pageType: content
+background:
+  type: solid
+  color: "$white"
+elements:
+  - elementId: hdr-kicker
+    elementType: text
+    bounds: [56, 26, 400, 18]
+    content:
+      style: "$kicker"
+      wrap: false
+      align: [left, middle]
+      text: "04 / 时频分析与背景扣除"
+
+  - elementId: hdr-title
+    elementType: text
+    bounds: [56, 46, 848, 34]
+    content:
+      style: "$pageTitle"
+      wrap: false
+      align: [left, middle]
+      text: "固定窗 STFT 切片与跨帧中值静态背景消除"
+
+  - elementId: hdr-accent
+    elementType: shape
+    bounds: [56, 86, 36, 2]
+    shapeName: rect
+    fill: { type: solid, color: "$accent" }
+
+  - elementId: hdr-rule
+    elementType: shape
+    bounds: [92, 87, 812, 1]
+    shapeName: rect
+    fill: { type: solid, color: "$softRule" }
+
+  # Left column (swapped visual rhythm): fig_stft_bgsub.png ratio = 1.3333 -> 460 x 345
+  - elementId: img-stft
+    elementType: image
+    bounds: [56, 108, 460, 345]
+    src: "media/fig_stft_bgsub.png"
+    fit: { mode: contain }
+
+  - elementId: cap-stft
+    elementType: text
+    bounds: [56, 460, 460, 30]
+    content:
+      style: "$caption"
+      text: "中值背景扣除有效剥离强直达声串扰与桌面静态反射，在 0.08–0.65 m 区间显现 3.54× 手势运动对比度。"
+
+  # Right column: Mechanism + B3/B4 workflow + median subtraction equation
+  - elementId: bg-title
+    elementType: text
+    bounds: [544, 108, 360, 22]
+    content:
+      style: "$subhead"
+      text: "直达声串扰难题与差分抑制机理"
+
+  - elementId: bg-body
+    elementType: text
+    bounds: [544, 136, 360, 200]
+    content:
+      style: "$body"
+      fontSize: 11
+      lineHeight: 1.56
+      text: |
+        <ul>
+          <li><strong>核心物理瓶颈：</strong>扬声器直达机身与桌面固定反射能量远高于手掌散射回波，直接分类易被背景主导或触发误检。</li>
+          <li><strong>B3 对齐 STFT 切片：</strong>围绕各同步直达峰提取 4.5–10.5 kHz 的 [-5 ms, +25 ms] 局部时频矩阵并构建帧立方体。</li>
+          <li><strong>B4 跨帧中值消除：</strong>手势仅占整段录制的活跃窗口，帧间中位数对偶发运动具有强鲁棒性，可准确估计静态环境基线。</li>
+          <li><strong>双域运动签名：</strong>同时输出差分频谱 |ΔSTFT| 与 0.03–1.00 m 超额距离回波轨迹图。</li>
+        </ul>
+
+  - elementId: eq-label
+    elementType: text
+    bounds: [544, 346, 360, 18]
+    content:
+      style: "$caption"
+      bold: true
+      color: "$accent"
+      text: "逐频点静态背景估计与动态差分："
+
+  - elementId: eq-bar
+    elementType: shape
+    bounds: [544, 372, 2, 100]
+    shapeName: rect
+    fill: { type: solid, color: "$accent" }
+
+  # eq_stft_bg.png ratio = 1.9960 -> 200 x 100
+  - elementId: img-eq-stft
+    elementType: image
+    bounds: [558, 372, 200, 100]
+    src: "media/eq_stft_bg.png"
+    fit: { mode: contain }
+
+  - elementId: eq-note
+    elementType: text
+    bounds: [766, 374, 138, 100]
+    content:
+      style: "$caption"
+      lineHeight: 1.48
+      text: |
+        <p><strong>S<sub>k</sub>(f)：</strong>第 k 帧时频幅值</p>
+        <p><strong>B(f)：</strong>静态环境与直达基线</p>
+        <p><strong>ΔS<sub>k</sub>(f)：</strong>纯净手势散射</p>
+        <p><strong>对比度提升：</strong>3.54×</p>
+
+  - elementId: ftr-left
+    elementType: text
+    bounds: [56, 506, 500, 18]
+    content:
+      style: "$footer"
+      align: [left, middle]
+      text: "基于手机主动声学帧的近场手势识别系统"
+
+  - elementId: ftr-right
+    elementType: text
+    bounds: [780, 506, 124, 18]
+    content:
+      style: "$footer"
+      align: [right, middle]
+      text: "05 / 09"

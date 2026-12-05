@@ -1,0 +1,150 @@
+<phyphox xmlns="https://phyphox.org/xml" xmlns:editor="https://phyphox.org/xml/editor" version="1.20" locale="en">
+  <title>Acoustic Gesture Capture V1</title>
+  <category>Acoustics</category>
+  <description>Smartphone-based active acoustic sensing for hand gesture recognition. Generates repeated linear chirp signals and records microphone audio for offline gesture analysis.</description>
+  <data-containers>
+    <container size="1440" static="true">chirp_index</container>
+    <container size="1440" static="true">chirp_wave</container>
+    <container size="960" static="true">zero_pre</container>
+    <container size="2400" static="true">zero_post</container>
+    <container size="4800" static="true">probe_template</container>
+    <container size="4800">probe_gated</container>
+    <container size="4800">probe_frame_out</container>
+    <container size="4800" static="true">frame_index</container>
+    <container init="0">tx_enable</container>
+    <container init="-1">tx_prev</container>
+    <container size="192000">mic_raw</container>
+    <container>mic_rate</container>
+    <container init="0">sample_count</container>
+    <container static="true" init="48000">fs_config</container>
+    <container static="true" init="5000">f0_hz</container>
+    <container static="true" init="10000">f1_hz</container>
+    <container static="true" init="0.03">chirp_duration_s</container>
+    <container static="true" init="0.1">frame_period_s</container>
+    <container static="true" init="0.15">chirp_amp</container>
+  </data-containers>
+  <input>
+    <audio append="true">
+      <output component="out">mic_raw</output>
+      <output component="rate">mic_rate</output>
+    </audio>
+  </input>
+  <output>
+    <audio loop="true">
+      <input>probe_frame_out</input>
+    </audio>
+  </output>
+  <analysis sleep="0.02">
+    <ramp>
+      <input as="start" type="value">0</input>
+      <input as="stop" type="value">1439</input>
+      <input as="length" type="value">1440</input>
+      <output>chirp_index</output>
+    </ramp>
+    <formula formula="0.15*(0.5-0.5*cos(6.283185307*[1_]/1439))*sin(6.283185307*(5000*([1_]/48000)+0.5*(10000-5000)/0.03*([1_]/48000)^2))">
+      <input keep="true">chirp_index</input>
+      <output>chirp_wave</output>
+    </formula>
+    <const>
+      <input as="value" type="value">0</input>
+      <input as="length" type="value">960</input>
+      <output>zero_pre</output>
+    </const>
+    <const>
+      <input as="value" type="value">0</input>
+      <input as="length" type="value">2400</input>
+      <output>zero_post</output>
+    </const>
+    <append>
+      <input keep="true">zero_pre</input>
+      <input keep="true">chirp_wave</input>
+      <input keep="true">zero_post</input>
+      <output>probe_template</output>
+    </append>
+    <ramp>
+      <input as="start" type="value">0</input>
+      <input as="stop" type="value">4799</input>
+      <input as="length" type="value">4800</input>
+      <output>frame_index</output>
+    </ramp>
+    <formula formula="[1_]*[2]">
+      <input keep="true">probe_template</input>
+      <input keep="true">tx_enable</input>
+      <output>probe_gated</output>
+    </formula>
+    <if less="true" greater="true">
+      <input as="a" keep="true">tx_enable</input>
+      <input as="b" keep="true">tx_prev</input>
+      <input as="true" keep="true">probe_gated</input>
+      <output>probe_frame_out</output>
+    </if>
+    <if less="true" greater="true">
+      <input as="a" keep="true">tx_enable</input>
+      <input as="b" keep="true">tx_prev</input>
+      <input as="true" keep="true">tx_enable</input>
+      <output>tx_prev</output>
+    </if>
+    <count>
+      <input as="buffer" keep="true">mic_raw</input>
+      <output>sample_count</output>
+    </count>
+  </analysis>
+  <views>
+    <view label="声学手势采集">
+      <toggle label="声波发射 / TX Enable" default="0">
+        <output>tx_enable</output>
+      </toggle>
+      <value label="当前采样点数量 (sample_count)" precision="0" unit="点">
+        <input>sample_count</input>
+      </value>
+      <value label="实际录音采样率 (mic_rate)" precision="0" unit="Hz">
+        <input>mic_rate</input>
+      </value>
+      <value label="发射开关状态 (tx_enable)" precision="0" unit="(0关/1开)">
+        <input>tx_enable</input>
+      </value>
+      <graph label="探测帧波形 (Probe Template, 4800点 / 100ms)" aspectRatio="2.5" labelX="采样点索引 (n)" labelY="数字振幅" lineWidth="1">
+        <input axis="x">frame_index</input>
+        <input axis="y">probe_template</input>
+      </graph>
+      <info label="提示：先点击播放开始录音，确认 sample_count 增长后再打开 TX Enable；单次采集控制在 3–4 秒内，结束后关闭 TX Enable 并暂停导出 CSV。详细步骤请见“操作说明”页。"/>
+    </view>
+    <view label="操作说明">
+      <info label="一、手机摆位与环境要求" bold="true"/>
+      <info label="1. 使用单台 Android 手机并固定在桌面支架上，扬声器和麦克风朝向手势活动区域。"/>
+      <info label="2. 手掌距离手机约 15–50 cm；不使用蓝牙耳机和外接扬声器。"/>
+      <info label="3. 全程保持手机方向和系统音量一致，初始媒体音量约 30%（初始数字振幅 0.15）。"/>
+      <separator height="0.1"/>
+      <info label="二、单条样本采集流程（总时长控制在 4 秒以内，建议约 3 秒）" bold="true"/>
+      <info label="1. 清空上一条实验数据（点击清空按钮）。"/>
+      <info label="2. 点击 Start 开始录音，确认 sample_count 开始增长且 mic_rate 显示实际采样率（目标 48000 Hz）。"/>
+      <info label="3. 打开“声波发射 / TX Enable”开关，开始 10 Hz 循环发射 5–10 kHz Chirp。"/>
+      <info label="4. 手掌静止约 0.5 秒 → 执行指定手势 1–2 秒 → 手掌再次静止约 0.5 秒（保留前后静止基线）。"/>
+      <info label="5. 关闭 TX Enable 停止发射 → 暂停实验 → 菜单导出 CSV 数据（ZIP 压缩包）。"/>
+      <separator height="0.1"/>
+      <info label="三、手势类别定义" bold="true"/>
+      <info label="G0：静止负类 | G1：左向右挥动 | G2：右向左挥动 | G3：手掌靠近或远离手机"/>
+      <info label="说明：导出结果为包含 Raw Audio / Probe Template / Metadata 的 CSV 压缩包，后续由 Python 按实际采样率重建 WAV。"/>
+    </view>
+  </views>
+  <export>
+    <set name="Raw Audio">
+      <data name="mic_raw">mic_raw</data>
+    </set>
+    <set name="Probe Template">
+      <data name="frame_index">frame_index</data>
+      <data name="probe_template">probe_template</data>
+    </set>
+    <set name="Metadata">
+      <data name="mic_rate">mic_rate</data>
+      <data name="fs_config">fs_config</data>
+      <data name="sample_count">sample_count</data>
+      <data name="tx_enable">tx_enable</data>
+      <data name="f0_hz">f0_hz</data>
+      <data name="f1_hz">f1_hz</data>
+      <data name="chirp_duration_s">chirp_duration_s</data>
+      <data name="frame_period_s">frame_period_s</data>
+      <data name="chirp_amp">chirp_amp</data>
+    </set>
+  </export>
+</phyphox>

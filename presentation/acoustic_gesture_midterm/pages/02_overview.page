@@ -1,0 +1,289 @@
+pageType: content
+background:
+  type: solid
+  color: "$white"
+elements:
+  - elementId: hdr-kicker
+    elementType: text
+    bounds: [56, 26, 400, 18]
+    content:
+      style: "$kicker"
+      wrap: false
+      align: [left, middle]
+      text: "01 / 系统架构与任务定义"
+
+  - elementId: hdr-title
+    elementType: text
+    bounds: [56, 46, 848, 34]
+    content:
+      style: "$pageTitle"
+      wrap: false
+      align: [left, middle]
+      text: "总体技术链路与近场感知边界"
+
+  - elementId: hdr-accent
+    elementType: shape
+    bounds: [56, 86, 36, 2]
+    shapeName: rect
+    fill: { type: solid, color: "$accent" }
+
+  - elementId: hdr-rule
+    elementType: shape
+    bounds: [92, 87, 812, 1]
+    shapeName: rect
+    fill: { type: solid, color: "$softRule" }
+
+  # 5-stage horizontal workflow strip (minimal hairline columns + directional arrows)
+  - elementId: pipe-1-num
+    elementType: text
+    bounds: [56, 114, 144, 24]
+    content:
+      fontFamily: { latin: "Unna", ea: "思源宋体" }
+      fontSize: 20
+      bold: true
+      color: "$accent"
+      wrap: false
+      text: "01"
+  - elementId: pipe-1-rule
+    elementType: shape
+    bounds: [56, 142, 144, 1]
+    shapeName: rect
+    fill: { type: solid, color: "$ink" }
+  - elementId: pipe-1-txt
+    elementType: text
+    bounds: [56, 152, 144, 72]
+    content:
+      style: "$body"
+      fontSize: 11
+      lineHeight: 1.45
+      text: |
+        <p><strong style="color:$ink;">声学探测发射</strong></p>
+        <p style="font-size:10px; color:$muted; margin-top:4px;">5–10 kHz Hann 窗线性 Chirp，100 ms / 10 Hz 循环发射</p>
+
+  - elementId: arr-1
+    elementType: line
+    bounds: [204, 126, 24, 12]
+    viewBox: [24, 12]
+    points: "0,6 22,6"
+    curve: sharp
+    arrow: [null, arrow]
+    border: { style: solid, width: 1.2, color: "$muted" }
+
+  - elementId: pipe-2-num
+    elementType: text
+    bounds: [232, 114, 144, 24]
+    content:
+      fontFamily: { latin: "Unna", ea: "思源宋体" }
+      fontSize: 20
+      bold: true
+      color: "$accent"
+      wrap: false
+      text: "02"
+  - elementId: pipe-2-rule
+    elementType: shape
+    bounds: [232, 142, 144, 1]
+    shapeName: rect
+    fill: { type: solid, color: "$ink" }
+  - elementId: pipe-2-txt
+    elementType: text
+    bounds: [232, 152, 144, 72]
+    content:
+      style: "$body"
+      fontSize: 11
+      lineHeight: 1.45
+      text: |
+        <p><strong style="color:$ink;">同步采集质检</strong></p>
+        <p style="font-size:10px; color:$muted; margin-top:4px;">48 kHz 单声道录制，A5 自动校验同步相关性与削波</p>
+
+  - elementId: arr-2
+    elementType: line
+    bounds: [380, 126, 24, 12]
+    viewBox: [24, 12]
+    points: "0,6 22,6"
+    curve: sharp
+    arrow: [null, arrow]
+    border: { style: solid, width: 1.2, color: "$muted" }
+
+  - elementId: pipe-3-num
+    elementType: text
+    bounds: [408, 114, 144, 24]
+    content:
+      fontFamily: { latin: "Unna", ea: "思源宋体" }
+      fontSize: 20
+      bold: true
+      color: "$accent"
+      wrap: false
+      text: "03"
+  - elementId: pipe-3-rule
+    elementType: shape
+    bounds: [408, 142, 144, 1]
+    shapeName: rect
+    fill: { type: solid, color: "$ink" }
+  - elementId: pipe-3-txt
+    elementType: text
+    bounds: [408, 152, 144, 72]
+    content:
+      style: "$body"
+      fontSize: 11
+      lineHeight: 1.45
+      text: |
+        <p><strong style="color:$ink;">预处理与帧同步</strong></p>
+        <p style="font-size:10px; color:$muted; margin-top:4px;">4.5–10.5 kHz 带通滤波，匹配滤波包络定位直达径峰值</p>
+
+  - elementId: arr-3
+    elementType: line
+    bounds: [556, 126, 24, 12]
+    viewBox: [24, 12]
+    points: "0,6 22,6"
+    curve: sharp
+    arrow: [null, arrow]
+    border: { style: solid, width: 1.2, color: "$muted" }
+
+  - elementId: pipe-4-num
+    elementType: text
+    bounds: [584, 114, 144, 24]
+    content:
+      fontFamily: { latin: "Unna", ea: "思源宋体" }
+      fontSize: 20
+      bold: true
+      color: "$accent"
+      wrap: false
+      text: "04"
+  - elementId: pipe-4-rule
+    elementType: shape
+    bounds: [584, 142, 144, 1]
+    shapeName: rect
+    fill: { type: solid, color: "$ink" }
+  - elementId: pipe-4-txt
+    elementType: text
+    bounds: [584, 152, 144, 72]
+    content:
+      style: "$body"
+      fontSize: 11
+      lineHeight: 1.45
+      text: |
+        <p><strong style="color:$ink;">去背景与特征</strong></p>
+        <p style="font-size:10px; color:$muted; margin-top:4px;">跨帧中值消除直达串扰，抽取物理特征与时频表征</p>
+
+  - elementId: arr-4
+    elementType: line
+    bounds: [732, 126, 24, 12]
+    viewBox: [24, 12]
+    points: "0,6 22,6"
+    curve: sharp
+    arrow: [null, arrow]
+    border: { style: solid, width: 1.2, color: "$muted" }
+
+  - elementId: pipe-5-num
+    elementType: text
+    bounds: [760, 114, 144, 24]
+    content:
+      fontFamily: { latin: "Unna", ea: "思源宋体" }
+      fontSize: 20
+      bold: true
+      color: "$accent"
+      wrap: false
+      text: "05"
+  - elementId: pipe-5-rule
+    elementType: shape
+    bounds: [760, 142, 144, 1]
+    shapeName: rect
+    fill: { type: solid, color: "$ink" }
+  - elementId: pipe-5-txt
+    elementType: text
+    bounds: [760, 152, 144, 72]
+    content:
+      style: "$body"
+      fontSize: 11
+      lineHeight: 1.45
+      text: |
+        <p><strong style="color:$ink;">分类与实时演示</strong></p>
+        <p style="font-size:10px; color:$muted; margin-top:4px;">无泄漏 LOOR 评测与物理增强，支持课堂即时预测</p>
+
+  - elementId: mid-sep
+    elementType: shape
+    bounds: [56, 242, 848, 1]
+    shapeName: rect
+    fill: { type: solid, color: "$rule" }
+
+  # Bottom asymmetric split: left setup specs (330px), right 4-class table (484px)
+  - elementId: setup-title
+    elementType: text
+    bounds: [56, 260, 320, 24]
+    content:
+      style: "$subhead"
+      text: "固定近场采集条件与硬件约束"
+
+  - elementId: setup-body
+    elementType: text
+    bounds: [56, 290, 324, 185]
+    content:
+      style: "$body"
+      fontSize: 11
+      lineHeight: 1.6
+      text: |
+        <ul>
+          <li><strong>感知方式：</strong>单台 Android 手机内置扬声器与主麦克风（实机 AMM-AN00），无外接声卡或耳机。</li>
+          <li><strong>空间边界：</strong>桌面支架固定朝向，手掌在手机前方 <strong>15–50 cm</strong> 近场区单手操作。</li>
+          <li><strong>采样参数：</strong>48 kHz 单声道录制，系统媒体音量恒定约 30%，单次录制 2.8–3.9 s。</li>
+          <li><strong>物理一致性：</strong>采集后经相关性、回波 RMS 与不对称度联合校验后标准化归档。</li>
+        </ul>
+
+  - elementId: class-title
+    elementType: text
+    bounds: [414, 260, 490, 24]
+    content:
+      style: "$subhead"
+      text: "四类手势定义与物理散射预期"
+
+  - elementId: class-table
+    elementType: table
+    bounds: [414, 290, 490, 182]
+    columnWidths: [0.14, 0.28, 0.58]
+    rowHeights: [0.20, 0.20, 0.20, 0.20, 0.20]
+    style: "$threeLine"
+    rows:
+      - - text: "编号"
+          align: [center, middle]
+        - text: "手势类别"
+        - text: "空间运动与声学回波物理响应"
+      - - text: "G0"
+          bold: true
+          color: "$accent"
+          align: [center, middle]
+        - text: "静止负类"
+        - text: "手掌悬停或背景静止，无明显帧间散射与多普勒漂移"
+      - - text: "G1"
+          bold: true
+          color: "$accent"
+          align: [center, middle]
+        - text: "左 → 右挥动"
+        - text: "横向由左向右经过开孔，声场调制呈早晚能量非对称分布"
+      - - text: "G2"
+          bold: true
+          color: "$accent"
+          align: [center, middle]
+        - text: "右 → 左挥动"
+        - text: "与 G1 路径速度相近、方向镜像相反，时序不对称符号反转"
+      - - text: "G3"
+          bold: true
+          color: "$accent"
+          align: [center, middle]
+        - text: "靠近 / 远离"
+        - text: "沿法向往返靠近或远离手机，引起显著距离与频移波动"
+
+  - elementId: ftr-left
+    elementType: text
+    bounds: [56, 506, 500, 18]
+    content:
+      style: "$footer"
+      align: [left, middle]
+      text: "基于手机主动声学帧的近场手势识别系统"
+
+  - elementId: ftr-right
+    elementType: text
+    bounds: [780, 506, 124, 18]
+    content:
+      style: "$footer"
+      align: [right, middle]
+      text: "02 / 09"

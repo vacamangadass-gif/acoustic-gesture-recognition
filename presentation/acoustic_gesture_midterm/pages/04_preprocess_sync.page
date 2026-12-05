@@ -1,0 +1,121 @@
+pageType: content
+background:
+  type: solid
+  color: "$white"
+elements:
+  - elementId: hdr-kicker
+    elementType: text
+    bounds: [56, 26, 400, 18]
+    content:
+      style: "$kicker"
+      wrap: false
+      align: [left, middle]
+      text: "03 / 信号预处理与帧同步"
+
+  - elementId: hdr-title
+    elementType: text
+    bounds: [56, 46, 848, 34]
+    content:
+      style: "$pageTitle"
+      wrap: false
+      align: [left, middle]
+      text: "带通滤波、匹配滤波包络与自动化质检"
+
+  - elementId: hdr-accent
+    elementType: shape
+    bounds: [56, 86, 36, 2]
+    shapeName: rect
+    fill: { type: solid, color: "$accent" }
+
+  - elementId: hdr-rule
+    elementType: shape
+    bounds: [92, 87, 812, 1]
+    shapeName: rect
+    fill: { type: solid, color: "$softRule" }
+
+  # Left column: B1 / B2 / A5 steps + matched filter & range equation
+  - elementId: prep-title
+    elementType: text
+    bounds: [56, 108, 360, 22]
+    content:
+      style: "$subhead"
+      text: "四步高精度同步与质量控制"
+
+  - elementId: prep-body
+    elementType: text
+    bounds: [56, 136, 360, 200]
+    content:
+      style: "$body"
+      fontSize: 11
+      lineHeight: 1.56
+      text: |
+        <ul>
+          <li><strong>B1 去直流与零相位带通：</strong>去除均值直流偏置，采用 4 阶零相位 Butterworth 4.5–10.5 kHz 带通滤波，带内能量集中度达 99.4%–99.9%。</li>
+          <li><strong>B2 匹配滤波与解析包络：</strong>与已知 30 ms Chirp 模板互相关并经 Hilbert 变换提取包络，MAD 自适应检出直达径主峰。</li>
+          <li><strong>移动端帧间隔兼容：</strong>逐帧峰值重同步天然兼容底层硬件缓冲对齐带来的周期量化波动，无需硬切固定步长。</li>
+          <li><strong>A5 自动化准入校验：</strong>联合检查 |NCC| ≥ 0.45、零削波及有效帧数，自动拦截未发射或畸变样本。</li>
+        </ul>
+
+  - elementId: eq-label
+    elementType: text
+    bounds: [56, 346, 360, 18]
+    content:
+      style: "$caption"
+      bold: true
+      color: "$accent"
+      text: "相关解析包络与近场反射距离映射："
+
+  - elementId: eq-bar
+    elementType: shape
+    bounds: [56, 372, 2, 104]
+    shapeName: rect
+    fill: { type: solid, color: "$accent" }
+
+  # eq_matched_range.png ratio = 1.8685 -> 194 x 104
+  - elementId: img-eq-mf
+    elementType: image
+    bounds: [70, 372, 194, 104]
+    src: "media/eq_matched_range.png"
+    fit: { mode: contain }
+
+  - elementId: eq-note
+    elementType: text
+    bounds: [274, 374, 142, 104]
+    content:
+      style: "$caption"
+      lineHeight: 1.48
+      text: |
+        <p><strong>x(t)：</strong>带通滤波回波</p>
+        <p><strong>h(t)：</strong>已知发射模板</p>
+        <p><strong>Δt：</strong>相对直达径延迟</p>
+        <p><strong>c：</strong>声速 (≈ 343 m/s)</p>
+
+  # Right column: fig_matched_filter.png ratio = 1.3333 -> 460 x 345
+  - elementId: img-mf
+    elementType: image
+    bounds: [444, 108, 460, 345]
+    src: "media/fig_matched_filter.png"
+    fit: { mode: contain }
+
+  - elementId: cap-mf
+    elementType: text
+    bounds: [444, 460, 460, 30]
+    content:
+      style: "$caption"
+      text: "实采波形同步结果：检出 26 个清晰探测帧，|NCC| = 0.876，直达径信噪比 57.4 dB（全集达 51.9–57.4 dB）。"
+
+  - elementId: ftr-left
+    elementType: text
+    bounds: [56, 506, 500, 18]
+    content:
+      style: "$footer"
+      align: [left, middle]
+      text: "基于手机主动声学帧的近场手势识别系统"
+
+  - elementId: ftr-right
+    elementType: text
+    bounds: [780, 506, 124, 18]
+    content:
+      style: "$footer"
+      align: [right, middle]
+      text: "04 / 09"

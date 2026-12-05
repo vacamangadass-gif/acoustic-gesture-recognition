@@ -1,0 +1,815 @@
+{
+  "split_mode": "loor",
+  "n_aug": 8,
+  "dataset": {
+    "total_zips": 15,
+    "quality_ok_count": 14,
+    "rejected_count": 1,
+    "rejected_samples": [
+      {
+        "sample_id": "G2_P01_R01",
+        "gesture": "G2",
+        "participant": "P01",
+        "round_id": "R01",
+        "zip_path": "dataset\\G2_right_to_left\\G2_P01_R01.zip",
+        "quality_issues": [
+          "low_ncc (0.215 < 0.45)"
+        ]
+      }
+    ],
+    "class_counts": {
+      "G0": 4,
+      "G1": 4,
+      "G2": 3,
+      "G3": 3
+    }
+  },
+  "split": {
+    "n_folds": 3,
+    "folds": [
+      {
+        "fold": 1,
+        "train_real_count": 9,
+        "train_total_count": 81,
+        "test_real_count": 5,
+        "train_real_ids": [
+          "G0_P01_R02",
+          "G0_P01_R04",
+          "G1_P01_R01",
+          "G1_P01_R02",
+          "G1_P01_R04",
+          "G2_P01_R03",
+          "G2_P01_R04",
+          "G3_P01_R01",
+          "G3_P01_R03"
+        ],
+        "test_real_ids": [
+          "G0_P01_R01",
+          "G0_P01_R03",
+          "G1_P01_R03",
+          "G2_P01_R02",
+          "G3_P01_R02"
+        ],
+        "zero_sample_overlap": true,
+        "zero_parent_overlap": true
+      },
+      {
+        "fold": 2,
+        "train_real_count": 9,
+        "train_total_count": 81,
+        "test_real_count": 5,
+        "train_real_ids": [
+          "G0_P01_R01",
+          "G0_P01_R02",
+          "G0_P01_R03",
+          "G1_P01_R02",
+          "G1_P01_R03",
+          "G2_P01_R02",
+          "G2_P01_R04",
+          "G3_P01_R02",
+          "G3_P01_R03"
+        ],
+        "test_real_ids": [
+          "G0_P01_R04",
+          "G1_P01_R01",
+          "G1_P01_R04",
+          "G2_P01_R03",
+          "G3_P01_R01"
+        ],
+        "zero_sample_overlap": true,
+        "zero_parent_overlap": true
+      },
+      {
+        "fold": 3,
+        "train_real_count": 10,
+        "train_total_count": 90,
+        "test_real_count": 4,
+        "train_real_ids": [
+          "G0_P01_R01",
+          "G0_P01_R03",
+          "G0_P01_R04",
+          "G1_P01_R01",
+          "G1_P01_R03",
+          "G1_P01_R04",
+          "G2_P01_R02",
+          "G2_P01_R03",
+          "G3_P01_R01",
+          "G3_P01_R02"
+        ],
+        "test_real_ids": [
+          "G0_P01_R02",
+          "G1_P01_R02",
+          "G2_P01_R04",
+          "G3_P01_R03"
+        ],
+        "zero_sample_overlap": true,
+        "zero_parent_overlap": true
+      }
+    ],
+    "total_oof_test_count": 14,
+    "train_count": 14,
+    "test_count": 14,
+    "train_groups": [
+      "G0_P01_R01",
+      "G0_P01_R02",
+      "G0_P01_R03",
+      "G0_P01_R04",
+      "G1_P01_R01",
+      "G1_P01_R02",
+      "G1_P01_R03",
+      "G1_P01_R04",
+      "G2_P01_R02",
+      "G2_P01_R03",
+      "G2_P01_R04",
+      "G3_P01_R01",
+      "G3_P01_R02",
+      "G3_P01_R03"
+    ],
+    "test_groups": [
+      "G0_P01_R01",
+      "G0_P01_R02",
+      "G0_P01_R03",
+      "G0_P01_R04",
+      "G1_P01_R01",
+      "G1_P01_R02",
+      "G1_P01_R03",
+      "G1_P01_R04",
+      "G2_P01_R02",
+      "G2_P01_R03",
+      "G2_P01_R04",
+      "G3_P01_R01",
+      "G3_P01_R02",
+      "G3_P01_R03"
+    ],
+    "zero_sample_overlap": true,
+    "zero_group_overlap": true
+  },
+  "main_model": {
+    "name": "svm_handcrafted_bg_on",
+    "label": "SVM + HC + BG-Sub (Aug8)",
+    "ablation_group": "main",
+    "model_type": "svm",
+    "feature_mode": "handcrafted",
+    "use_bg_sub": true,
+    "n_aug": 8,
+    "cv_mean_score": 0.4313388637506284,
+    "accuracy": 0.5714285714285714,
+    "macro_f1": 0.4666666666666667,
+    "labels": [
+      "G0",
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "per_class": {
+      "G0": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "support": 4
+      },
+      "G1": {
+        "precision": 0.6,
+        "recall": 0.75,
+        "f1": 0.6666666666666666,
+        "support": 4
+      },
+      "G2": {
+        "precision": 0.5,
+        "recall": 0.3333333333333333,
+        "f1": 0.4,
+        "support": 3
+      },
+      "G3": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 3
+      }
+    },
+    "confusion_matrix": [
+      [
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        0
+      ]
+    ],
+    "g0_false_trigger_rate": 0.0,
+    "mean_latency_ms": 0.2219714265915432,
+    "p95_latency_ms": 0.32729000377003103,
+    "n_samples": 14,
+    "best_params": {
+      "C": 0.1,
+      "kernel": "linear"
+    },
+    "static_threshold": 0.325,
+    "final_model_train_real_count": 14,
+    "final_model_train_total_count": 126
+  },
+  "ablations": {
+    "svm_handcrafted_bg_on": {
+      "name": "svm_handcrafted_bg_on",
+      "label": "SVM + HC + BG-Sub (Aug8)",
+      "ablation_group": "main",
+      "model_type": "svm",
+      "feature_mode": "handcrafted",
+      "use_bg_sub": true,
+      "n_aug": 8,
+      "cv_mean_score": 0.4313388637506284,
+      "accuracy": 0.5714285714285714,
+      "macro_f1": 0.4666666666666667,
+      "labels": [
+        "G0",
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "per_class": {
+        "G0": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8,
+          "support": 4
+        },
+        "G1": {
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6666666666666666,
+          "support": 4
+        },
+        "G2": {
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f1": 0.4,
+          "support": 3
+        },
+        "G3": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        }
+      },
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "g0_false_trigger_rate": 0.0,
+      "mean_latency_ms": 0.2219714265915432,
+      "p95_latency_ms": 0.32729000377003103,
+      "n_samples": 14,
+      "best_params": {
+        "C": 0.1,
+        "kernel": "linear"
+      },
+      "static_threshold": 0.325,
+      "final_model_train_real_count": 14,
+      "final_model_train_total_count": 126
+    },
+    "svm_handcrafted_bg_off": {
+      "name": "svm_handcrafted_bg_off",
+      "label": "SVM + HC + No-BG (Aug8)",
+      "ablation_group": "ablation1_bg_sub",
+      "model_type": "svm",
+      "feature_mode": "handcrafted",
+      "use_bg_sub": false,
+      "n_aug": 8,
+      "cv_mean_score": 0.4686363636363636,
+      "accuracy": 0.5714285714285714,
+      "macro_f1": 0.5041666666666667,
+      "labels": [
+        "G0",
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "per_class": {
+        "G0": {
+          "precision": 0.5,
+          "recall": 0.75,
+          "f1": 0.6,
+          "support": 4
+        },
+        "G1": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "support": 4
+        },
+        "G2": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "support": 3
+        },
+        "G3": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        }
+      },
+      "confusion_matrix": [
+        [
+          3,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          3,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "g0_false_trigger_rate": 0.25,
+      "mean_latency_ms": 0.19969286014592008,
+      "p95_latency_ms": 0.22369501530192792,
+      "n_samples": 14
+    },
+    "knn_handcrafted_bg_on": {
+      "name": "knn_handcrafted_bg_on",
+      "label": "k-NN + HC + BG-Sub (Aug8)",
+      "ablation_group": "ablation2_clf_feat",
+      "model_type": "knn",
+      "feature_mode": "handcrafted",
+      "use_bg_sub": true,
+      "n_aug": 8,
+      "cv_mean_score": 0.5380548519248208,
+      "accuracy": 0.5714285714285714,
+      "macro_f1": 0.5208333333333333,
+      "labels": [
+        "G0",
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "per_class": {
+        "G0": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "support": 4
+        },
+        "G1": {
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6666666666666666,
+          "support": 4
+        },
+        "G2": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "support": 3
+        },
+        "G3": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        }
+      },
+      "confusion_matrix": [
+        [
+          3,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          3,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "g0_false_trigger_rate": 0.25,
+      "mean_latency_ms": 0.2577642860290195,
+      "p95_latency_ms": 0.27974001422990113,
+      "n_samples": 14
+    },
+    "svm_stft_flat_bg_on": {
+      "name": "svm_stft_flat_bg_on",
+      "label": "SVM + STFT + BG-Sub (Aug8)",
+      "ablation_group": "ablation2_clf_feat",
+      "model_type": "svm",
+      "feature_mode": "stft_flat",
+      "use_bg_sub": true,
+      "n_aug": 8,
+      "cv_mean_score": 0.3529643065053281,
+      "accuracy": 0.5714285714285714,
+      "macro_f1": 0.49007936507936506,
+      "labels": [
+        "G0",
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "per_class": {
+        "G0": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888,
+          "support": 4
+        },
+        "G1": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "f1": 0.5714285714285714,
+          "support": 4
+        },
+        "G2": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "G3": {
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "f1": 0.5,
+          "support": 3
+        }
+      },
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          2
+        ]
+      ],
+      "g0_false_trigger_rate": 0.0,
+      "mean_latency_ms": 0.2320142770518682,
+      "p95_latency_ms": 0.3035949921468273,
+      "n_samples": 14
+    },
+    "knn_stft_flat_bg_on": {
+      "name": "knn_stft_flat_bg_on",
+      "label": "k-NN + STFT + BG-Sub (Aug8)",
+      "ablation_group": "ablation2_clf_feat",
+      "model_type": "knn",
+      "feature_mode": "stft_flat",
+      "use_bg_sub": true,
+      "n_aug": 8,
+      "cv_mean_score": 0.3898712296512808,
+      "accuracy": 0.7857142857142857,
+      "macro_f1": 0.7708333333333333,
+      "labels": [
+        "G0",
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "per_class": {
+        "G0": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "G1": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "support": 4
+        },
+        "G2": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "support": 3
+        },
+        "G3": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "support": 3
+        }
+      },
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          2
+        ]
+      ],
+      "g0_false_trigger_rate": 0.0,
+      "mean_latency_ms": 8.469142851286701,
+      "p95_latency_ms": 12.91232501680497,
+      "n_samples": 14
+    },
+    "svm_handcrafted_bg_on_aug0": {
+      "name": "svm_handcrafted_bg_on_aug0",
+      "label": "SVM + HC + BG-Sub (Real-Only)",
+      "ablation_group": "ablation3_augment",
+      "model_type": "svm",
+      "feature_mode": "handcrafted",
+      "use_bg_sub": true,
+      "n_aug": 0,
+      "cv_mean_score": 0.4666666666666666,
+      "accuracy": 0.2857142857142857,
+      "macro_f1": 0.125,
+      "labels": [
+        "G0",
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "per_class": {
+        "G0": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "f1": 0.5,
+          "support": 4
+        },
+        "G1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 4
+        },
+        "G2": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "G3": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        }
+      },
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0
+        ]
+      ],
+      "g0_false_trigger_rate": 0.0,
+      "mean_latency_ms": 0.22465714469685086,
+      "p95_latency_ms": 0.3314750065328553,
+      "n_samples": 14
+    }
+  },
+  "per_sample_predictions": [
+    {
+      "sample_id": "G0_P01_R01",
+      "fold": 1,
+      "true_label": "G0",
+      "pred_label": "G0",
+      "confidence": 0.5958,
+      "latency_ms": 0.2108,
+      "correct": true
+    },
+    {
+      "sample_id": "G0_P01_R03",
+      "fold": 1,
+      "true_label": "G0",
+      "pred_label": "G0",
+      "confidence": 0.8594,
+      "latency_ms": 0.1951,
+      "correct": true
+    },
+    {
+      "sample_id": "G1_P01_R03",
+      "fold": 1,
+      "true_label": "G1",
+      "pred_label": "G1",
+      "confidence": 0.9589,
+      "latency_ms": 0.1873,
+      "correct": true
+    },
+    {
+      "sample_id": "G2_P01_R02",
+      "fold": 1,
+      "true_label": "G2",
+      "pred_label": "G1",
+      "confidence": 0.8997,
+      "latency_ms": 0.1808,
+      "correct": false
+    },
+    {
+      "sample_id": "G3_P01_R02",
+      "fold": 1,
+      "true_label": "G3",
+      "pred_label": "G1",
+      "confidence": 0.5664,
+      "latency_ms": 0.195,
+      "correct": false
+    },
+    {
+      "sample_id": "G0_P01_R04",
+      "fold": 2,
+      "true_label": "G0",
+      "pred_label": "G0",
+      "confidence": 0.8037,
+      "latency_ms": 0.2526,
+      "correct": true
+    },
+    {
+      "sample_id": "G1_P01_R01",
+      "fold": 2,
+      "true_label": "G1",
+      "pred_label": "G3",
+      "confidence": 0.4507,
+      "latency_ms": 0.3503,
+      "correct": false
+    },
+    {
+      "sample_id": "G1_P01_R04",
+      "fold": 2,
+      "true_label": "G1",
+      "pred_label": "G1",
+      "confidence": 0.3292,
+      "latency_ms": 0.3149,
+      "correct": true
+    },
+    {
+      "sample_id": "G2_P01_R03",
+      "fold": 2,
+      "true_label": "G2",
+      "pred_label": "G2",
+      "confidence": 0.737,
+      "latency_ms": 0.2126,
+      "correct": true
+    },
+    {
+      "sample_id": "G3_P01_R01",
+      "fold": 2,
+      "true_label": "G3",
+      "pred_label": "G2",
+      "confidence": 0.9956,
+      "latency_ms": 0.1951,
+      "correct": false
+    },
+    {
+      "sample_id": "G0_P01_R02",
+      "fold": 3,
+      "true_label": "G0",
+      "pred_label": "G0",
+      "confidence": 0.7756,
+      "latency_ms": 0.2068,
+      "correct": true
+    },
+    {
+      "sample_id": "G1_P01_R02",
+      "fold": 3,
+      "true_label": "G1",
+      "pred_label": "G1",
+      "confidence": 0.8437,
+      "latency_ms": 0.1941,
+      "correct": true
+    },
+    {
+      "sample_id": "G2_P01_R04",
+      "fold": 3,
+      "true_label": "G2",
+      "pred_label": "G0",
+      "confidence": 0.3212,
+      "latency_ms": 0.2153,
+      "correct": false
+    },
+    {
+      "sample_id": "G3_P01_R03",
+      "fold": 3,
+      "true_label": "G3",
+      "pred_label": "G0",
+      "confidence": 0.3198,
+      "latency_ms": 0.1969,
+      "correct": false
+    }
+  ],
+  "artifacts": {
+    "confusion_matrix": "outputs\\eval\\confusion_matrix.png",
+    "ablation_comparison": "outputs\\eval\\ablation_comparison.png",
+    "failure_cases": "outputs\\eval\\failure_cases.png",
+    "model_path": "models\\gesture_model.joblib"
+  }
+}

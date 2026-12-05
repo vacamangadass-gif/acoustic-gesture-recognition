@@ -1,0 +1,63 @@
+pageType: cover
+background:
+  type: solid
+  color: "$white"
+elements:
+  - elementId: cover-top-rule
+    elementType: shape
+    bounds: [80, 126, 44, 2]
+    shapeName: rect
+    fill: { type: solid, color: "$accent" }
+
+  - elementId: cover-kicker
+    elementType: text
+    bounds: [80, 144, 720, 24]
+    content:
+      style: "$kicker"
+      wrap: false
+      align: [left, middle]
+      text: "智能信息处理 · 期中课程设计汇报"
+
+  - elementId: cover-title
+    elementType: text
+    bounds: [80, 184, 780, 114]
+    content:
+      style: "$coverTitle"
+      align: [left, top]
+      text: |
+        <p>基于手机主动声学帧的</p>
+        <p>近场手势识别系统</p>
+
+  - elementId: cover-subtitle
+    elementType: text
+    bounds: [80, 314, 760, 44]
+    content:
+      fontFamily: { latin: "QuattrocentoSans", ea: "MiSans" }
+      fontSize: 15
+      color: "$muted"
+      lineHeight: 1.45
+      align: [left, top]
+      text: "端到端信号链路设计、物理特征工程、防泄漏验证与实时交互演示"
+
+  - elementId: cover-bottom-line
+    elementType: shape
+    bounds: [80, 422, 800, 1]
+    shapeName: rect
+    fill: { type: solid, color: "$rule" }
+
+  - elementId: cover-meta-left
+    elementType: text
+    bounds: [80, 438, 520, 26]
+    content:
+      style: "$caption"
+      color: "$body"
+      align: [left, middle]
+      text: "采集硬件：单台 Android 智能手机 (48 kHz)  ·  移动端前端：phyphox"
+
+  - elementId: cover-meta-right
+    elementType: text
+    bounds: [600, 438, 280, 26]
+    content:
+      style: "$caption"
+      align: [right, middle]
+      text: "5–10 kHz 线性调频 · 4 类手势识别"

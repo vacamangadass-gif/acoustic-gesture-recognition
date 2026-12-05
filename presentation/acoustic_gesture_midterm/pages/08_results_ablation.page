@@ -1,0 +1,166 @@
+pageType: content
+background:
+  type: solid
+  color: "$white"
+elements:
+  - elementId: hdr-kicker
+    elementType: text
+    bounds: [56, 26, 400, 18]
+    content:
+      style: "$kicker"
+      wrap: false
+      align: [left, middle]
+      text: "07 / 实验结果与消融分析"
+
+  - elementId: hdr-title
+    elementType: text
+    bounds: [56, 46, 848, 34]
+    content:
+      style: "$pageTitle"
+      wrap: false
+      align: [left, middle]
+      text: "LOOR 识别性能与三组对照消融实验"
+
+  - elementId: hdr-accent
+    elementType: shape
+    bounds: [56, 86, 36, 2]
+    shapeName: rect
+    fill: { type: solid, color: "$accent" }
+
+  - elementId: hdr-rule
+    elementType: shape
+    bounds: [92, 87, 812, 1]
+    shapeName: rect
+    fill: { type: solid, color: "$softRule" }
+
+  # Minimalist typographic KPI strip separated by vertical hairlines
+  - elementId: kpi-1
+    elementType: text
+    bounds: [56, 98, 198, 62]
+    content:
+      align: [left, middle]
+      lineHeight: 1.25
+      text: |
+        <p><span style="font-size:26px; font-family:Unna, 思源宋体; font-weight:bold; color:$accent;">78.6%</span></p>
+        <p style="font-size:10px; color:$muted; margin-top:2px;">最优 LOOR 识别准确率 (k-NN + STFT)</p>
+
+  - elementId: kpi-sep-1
+    elementType: shape
+    bounds: [262, 108, 1, 42]
+    shapeName: rect
+    fill: { type: solid, color: "$rule" }
+
+  - elementId: kpi-2
+    elementType: text
+    bounds: [278, 98, 194, 62]
+    content:
+      align: [left, middle]
+      lineHeight: 1.25
+      text: |
+        <p><span style="font-size:26px; font-family:Unna, 思源宋体; font-weight:bold; color:$ink;">0.771</span></p>
+        <p style="font-size:10px; color:$muted; margin-top:2px;">宏平均 F1（G0 类别 F1 = 1.000）</p>
+
+  - elementId: kpi-sep-2
+    elementType: shape
+    bounds: [480, 108, 1, 42]
+    shapeName: rect
+    fill: { type: solid, color: "$rule" }
+
+  - elementId: kpi-3
+    elementType: text
+    bounds: [496, 98, 194, 62]
+    content:
+      align: [left, middle]
+      lineHeight: 1.25
+      text: |
+        <p><span style="font-size:26px; font-family:Unna, 思源宋体; font-weight:bold; color:$ink;">0.0%</span></p>
+        <p style="font-size:10px; color:$muted; margin-top:2px;">G0 静止负类误触发率</p>
+
+  - elementId: kpi-sep-3
+    elementType: shape
+    bounds: [698, 108, 1, 42]
+    shapeName: rect
+    fill: { type: solid, color: "$rule" }
+
+  - elementId: kpi-4
+    elementType: text
+    bounds: [714, 98, 190, 62]
+    content:
+      align: [left, middle]
+      lineHeight: 1.25
+      text: |
+        <p><span style="font-size:26px; font-family:Unna, 思源宋体; font-weight:bold; color:$ink;">8.5 ms</span></p>
+        <p style="font-size:10px; color:$muted; margin-top:2px;">平均推理延迟 (P95 12.9 ms)</p>
+
+  - elementId: kpi-bottom-rule
+    elementType: shape
+    bounds: [56, 166, 848, 1]
+    shapeName: rect
+    fill: { type: solid, color: "$softRule" }
+
+  # Middle dual figures matched precisely to their pixel ratios
+  # fig_eval_cm.png ratio = 1.2558 -> w=314, h=250 (ratio=1.256)
+  - elementId: img-cm
+    elementType: image
+    bounds: [56, 178, 314, 250]
+    src: "media/fig_eval_cm.png"
+    fit: { mode: contain }
+
+  # fig_eval_ablation.png ratio = 2.1395 -> w=522, h=244 (ratio=2.139)
+  - elementId: img-ablation
+    elementType: image
+    bounds: [382, 181, 522, 244]
+    src: "media/fig_eval_ablation.png"
+    fit: { mode: contain }
+
+  - elementId: bot-rule
+    elementType: shape
+    bounds: [56, 434, 848, 1]
+    shapeName: rect
+    fill: { type: solid, color: "$rule" }
+
+  - elementId: takeaway-1
+    elementType: text
+    bounds: [56, 444, 272, 54]
+    content:
+      style: "$body"
+      fontSize: 10.2
+      lineHeight: 1.4
+      text: |
+        <p><strong style="color:$accent;">背景扣除抑制误触发：</strong>关闭背景扣除后 G0 误触发率由 0.0% 升至 25.0%，证明中值扣除对抑制桌面串扰的关键作用。</p>
+
+  - elementId: takeaway-2
+    elementType: text
+    bounds: [344, 444, 272, 54]
+    content:
+      style: "$body"
+      fontSize: 10.2
+      lineHeight: 1.4
+      text: |
+        <p><strong style="color:$accent;">物理增强突破样本瓶颈：</strong>无增强时 SVM 仅达 28.6%（Macro-F1 0.125）；加入 8× 增强后准确率倍增至 57.1%。</p>
+
+  - elementId: takeaway-3
+    elementType: text
+    bounds: [632, 444, 272, 54]
+    content:
+      style: "$body"
+      fontSize: 10.2
+      lineHeight: 1.4
+      text: |
+        <p><strong style="color:$accent;">时频二维表征更优：</strong>32×32 去背景 STFT 保留动作起止与斜率细节，配合余弦 k-NN 取得 78.6% 与 0.771 最佳指标。</p>
+
+  - elementId: ftr-left
+    elementType: text
+    bounds: [56, 506, 500, 18]
+    content:
+      style: "$footer"
+      align: [left, middle]
+      text: "基于手机主动声学帧的近场手势识别系统"
+
+  - elementId: ftr-right
+    elementType: text
+    bounds: [780, 506, 124, 18]
+    content:
+      style: "$footer"
+      align: [right, middle]
+      text: "08 / 09"

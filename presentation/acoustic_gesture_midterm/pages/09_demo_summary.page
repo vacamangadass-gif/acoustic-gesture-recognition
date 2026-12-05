@@ -1,0 +1,112 @@
+pageType: final
+background:
+  type: solid
+  color: "$white"
+elements:
+  - elementId: hdr-kicker
+    elementType: text
+    bounds: [56, 26, 400, 18]
+    content:
+      style: "$kicker"
+      wrap: false
+      align: [left, middle]
+      text: "08 / 课堂演示与系统总结"
+
+  - elementId: hdr-title
+    elementType: text
+    bounds: [56, 46, 848, 34]
+    content:
+      style: "$pageTitle"
+      wrap: false
+      align: [left, middle]
+      text: "端到端实时交互演示与工作展望"
+
+  - elementId: hdr-accent
+    elementType: shape
+    bounds: [56, 86, 36, 2]
+    shapeName: rect
+    fill: { type: solid, color: "$accent" }
+
+  - elementId: hdr-rule
+    elementType: shape
+    bounds: [92, 87, 812, 1]
+    shapeName: rect
+    fill: { type: solid, color: "$softRule" }
+
+  # Left: Demo screenshot fig_demo_g2.png ratio = 1.5738 -> w=540, h=343 (ratio=1.574)
+  - elementId: img-demo
+    elementType: image
+    bounds: [56, 108, 540, 343]
+    src: "media/fig_demo_g2.png"
+    fit: { mode: contain }
+
+  - elementId: cap-demo
+    elementType: text
+    bounds: [56, 456, 540, 34]
+    content:
+      style: "$caption"
+      text: "支持 phyphox ZIP 与 WAV 双格式一键推理；实测单次全链路处理耗时 57–79 ms，远低于 100 ms 探测帧周期。"
+
+  # Right: Clean vertical summary & future work
+  - elementId: sum-title
+    elementType: text
+    bounds: [622, 108, 282, 24]
+    content:
+      style: "$subhead"
+      text: "核心阶段总结"
+
+  - elementId: sum-body
+    elementType: text
+    bounds: [622, 138, 282, 168]
+    content:
+      style: "$body"
+      fontSize: 11
+      lineHeight: 1.55
+      text: |
+        <ul>
+          <li><strong>完整前端框架：</strong>建成 48 kHz 主动 Chirp 探测工程与自动化 A5 质检，实测直达径信噪比达 51.9–57.4 dB。</li>
+          <li><strong>机理驱动表征：</strong>去背景 STFT 与物理手工特征协同抑制静止串扰，实现 0.0% 静止误触发。</li>
+          <li><strong>真实指标领先：</strong>防泄漏 LOOR 评测下取得 78.6% 准确率，演示端置信度达 91.9%。</li>
+        </ul>
+
+  - elementId: sum-sep
+    elementType: shape
+    bounds: [622, 318, 282, 1]
+    shapeName: rect
+    fill: { type: solid, color: "$rule" }
+
+  - elementId: next-title
+    elementType: text
+    bounds: [622, 334, 282, 24]
+    content:
+      style: "$subhead"
+      text: "后续扩展方向"
+
+  - elementId: next-body
+    elementType: text
+    bounds: [622, 364, 282, 126]
+    content:
+      style: "$body"
+      fontSize: 10.8
+      lineHeight: 1.52
+      text: |
+        <ul>
+          <li><strong>跨人与跨场景泛化：</strong>扩充多被试与不同桌面材质采集，开展留一人跨被试验证。</li>
+          <li><strong>硬件时序升级：</strong>适配 phyphox v1.3.0 稳定帧间隔输出，探索轻量二维卷积时频网络。</li>
+        </ul>
+
+  - elementId: ftr-left
+    elementType: text
+    bounds: [56, 506, 500, 18]
+    content:
+      style: "$footer"
+      align: [left, middle]
+      text: "基于手机主动声学帧的近场手势识别系统"
+
+  - elementId: ftr-right
+    elementType: text
+    bounds: [780, 506, 124, 18]
+    content:
+      style: "$footer"
+      align: [right, middle]
+      text: "09 / 09"

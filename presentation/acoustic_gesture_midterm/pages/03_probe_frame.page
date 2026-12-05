@@ -1,0 +1,144 @@
+pageType: content
+background:
+  type: solid
+  color: "$white"
+elements:
+  - elementId: hdr-kicker
+    elementType: text
+    bounds: [56, 26, 400, 18]
+    content:
+      style: "$kicker"
+      wrap: false
+      align: [left, middle]
+      text: "02 / 主动声学帧设计"
+
+  - elementId: hdr-title
+    elementType: text
+    bounds: [56, 46, 848, 34]
+    content:
+      style: "$pageTitle"
+      wrap: false
+      align: [left, middle]
+      text: "5–10 kHz 线性调频探测帧与移动端采集结构"
+
+  - elementId: hdr-accent
+    elementType: shape
+    bounds: [56, 86, 36, 2]
+    shapeName: rect
+    fill: { type: solid, color: "$accent" }
+
+  - elementId: hdr-rule
+    elementType: shape
+    bounds: [92, 87, 812, 1]
+    shapeName: rect
+    fill: { type: solid, color: "$softRule" }
+
+  # Left column: Real probe waveform figure + rendered chirp equation
+  # fig_probe_frame.png ratio = 2.2632 -> 452 x 200
+  - elementId: img-probe
+    elementType: image
+    bounds: [56, 108, 452, 200]
+    src: "media/fig_probe_frame.png"
+    fit: { mode: contain }
+
+  - elementId: eq-label
+    elementType: text
+    bounds: [56, 322, 452, 18]
+    content:
+      style: "$caption"
+      bold: true
+      color: "$accent"
+      text: "Hann 窗与线性扫频脉冲数学定义："
+
+  - elementId: eq-bar
+    elementType: shape
+    bounds: [56, 348, 2, 112]
+    shapeName: rect
+    fill: { type: solid, color: "$accent" }
+
+  # eq_chirp.png ratio = 2.7365 -> 306 x 112
+  - elementId: img-eq-chirp
+    elementType: image
+    bounds: [72, 348, 306, 112]
+    src: "media/eq_chirp.png"
+    fit: { mode: contain }
+
+  - elementId: eq-params
+    elementType: text
+    bounds: [72, 466, 436, 24]
+    content:
+      style: "$caption"
+      text: "参数取定：f<sub>s</sub> = 48 kHz · f<sub>0</sub> = 5 kHz · f<sub>1</sub> = 10 kHz · T = 30 ms · N = 1440 · A = 0.15"
+
+  # Right column: 3-line frame structure table + design rationale
+  - elementId: tbl-title
+    elementType: text
+    bounds: [536, 108, 368, 22]
+    content:
+      style: "$subhead"
+      text: "单探测帧三段式结构（总长 100 ms / 10 Hz）"
+
+  - elementId: frame-table
+    elementType: table
+    bounds: [536, 136, 368, 168]
+    columnWidths: [0.34, 0.24, 0.42]
+    rowHeights: [0.20, 0.20, 0.20, 0.20, 0.20]
+    style: "$threeLine"
+    rows:
+      - - text: "分段组成"
+        - text: "时长 / 点数"
+        - text: "声学功能"
+      - - text: "前置保护间隔"
+          bold: true
+        - text: "20 ms / 960"
+        - text: "隔离上帧尾音与硬件缓冲切换瞬态"
+      - - text: "Hann-Chirp"
+          bold: true
+          color: "$accent"
+        - text: "30 ms / 1440"
+        - text: "5–10 kHz 线性扫频，兼顾带宽与压缩比"
+      - - text: "后置静音窗"
+          bold: true
+        - text: "50 ms / 2400"
+        - text: "覆盖 0.03–1.00 m 近场多径与混响衰减"
+      - - text: "单帧总计"
+          bold: true
+        - text: "100 ms / 4800"
+        - text: "10 Hz 连续周期探测"
+
+  - elementId: why-title
+    elementType: text
+    bounds: [536, 322, 368, 22]
+    content:
+      style: "$subhead"
+      text: "移动端工程设计要点"
+
+  - elementId: why-body
+    elementType: text
+    bounds: [536, 350, 368, 142]
+    content:
+      style: "$body"
+      fontSize: 11
+      lineHeight: 1.56
+      text: |
+        <ul>
+          <li><strong>带通避噪：</strong>5–10 kHz 避开室内低频言语干扰，同时处于手机扬声器高效平坦频响区间。</li>
+          <li><strong>旁瓣抑制：</strong>30 ms Chirp 施加 Hann 窗平稳起止，避免矩形截断导致的爆音与频谱泄漏。</li>
+          <li><strong>稳健导出：</strong>phyphox 仅在 TX 开关跳变时更新输出模板，限定 4 s 环形缓存并同步导出元数据与模板。</li>
+        </ul>
+
+  - elementId: ftr-left
+    elementType: text
+    bounds: [56, 506, 500, 18]
+    content:
+      style: "$footer"
+      align: [left, middle]
+      text: "基于手机主动声学帧的近场手势识别系统"
+
+  - elementId: ftr-right
+    elementType: text
+    bounds: [780, 506, 124, 18]
+    content:
+      style: "$footer"
+      align: [right, middle]
+      text: "03 / 09"
